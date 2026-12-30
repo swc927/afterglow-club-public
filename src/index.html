@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07080d">
+<title>Afterglow • DJ booth</title>
+<style>/*STYLES*/</style>
+</head>
+<body>
+<canvas id="club" aria-label="3D club. Drag to look around. Scroll to zoom."></canvas>
+<div id="ui">
+<header>
+  <div class="brand"><svg viewBox="0 0 46 36" aria-hidden="true"><path fill="currentColor" stroke="none" d="M0 32 19 3h8L9 32zm14 0 15-23 16 23h-9l-7-10-6 10z"/></svg><span>AFTERGLOW</span></div>
+  <nav aria-label="View controls">
+    <button id="walk" aria-pressed="false" title="Walk the club (W)"><i data-icon="walk"></i><span>Walk</span></button>
+    <button id="mixer" aria-controls="mix-panel" aria-expanded="false" title="Mix two decks (J)"><i data-icon="decks"></i>Mixer</button>
+    <button id="view" aria-label="Cameras" aria-expanded="false" aria-controls="views"><i data-icon="cam"></i><span>DJ booth</span><i data-icon="down"></i></button>
+    <button id="settings" aria-label="Sound and display settings" title="Sound and display" aria-expanded="false" aria-controls="options"><i data-icon="mix"></i></button>
+    <button id="hide" aria-label="Hide controls" title="Hide controls (H)"><i data-icon="hide"></i></button>
+    <button id="full" aria-label="Fullscreen" title="Fullscreen (F)"><i data-icon="full"></i></button>
+  </nav>
+</header>
+<div id="deckfocus" role="group" aria-label="Inspect the DJ set" hidden>
+  <button title="All controls (7)">Full set</button>
+  <button title="Left player ([)">Player A</button>
+  <button title="Centre mixer (0)">Mixer</button>
+  <button title="Right player (])">Player B</button>
+  <button id="magnify" aria-label="Magnify the deck" title="Magnify · drag an empty area to pan" aria-pressed="false">2×</button>
+</div>
+<div id="tour" hidden>
+  <div id="places" aria-label="Walk from here">
+    <button data-place="stage">Stage</button><button data-place="floor">Floor</button><button data-place="crowd">Crowd</button><button data-place="gallery">Gallery</button><button data-place="bar">Bar</button><button data-place="lounge">Lounge</button>
+  </div>
+  <div id="stick" aria-label="Drag to walk"><div></div></div>
+  <div id="directions"><strong id="area">Stage</strong> <span class="keys">WASD to walk &nbsp;·&nbsp; Shift to run &nbsp;·&nbsp; Drag to look</span><span class="touch">Stick to walk &nbsp;·&nbsp; Drag to look</span></div>
+</div>
+<div id="tooltip" hidden></div>
+<aside id="views" hidden aria-label="Cameras"></aside>
+<aside id="options" hidden>
+  <h2>Sound &amp; display</h2>
+  <label for="volume">Master volume <output id="vol">52%</output></label><input type="range" id="volume" min="0" max="1" step=".01" value=".52">
+  <label for="bass">Bass <output id="db">+2 dB</output></label><input type="range" id="bass" min="-8" max="8" step="1" value="2">
+  <label><span>Soften lights</span><input type="checkbox" id="soft"></label>
+  <label>Render quality <select id="quality"><option value="1.25">Ultra</option><option selected value="1">High</option><option value=".75">Balanced</option><option value=".53">Low</option></select></label>
+  <p>Drag to look around. Scroll to zoom. Double-click to reset. Drag knobs up and faders along their tracks. Shift-click a numbered pad to save a cue.</p>
+  <p><b>Space</b> Play &nbsp; <b>C</b> Camera &nbsp; <b>X</b> Drop<br><b>L</b> Lights &nbsp; <b>H</b> Hide &nbsp; <b>M</b> Mute</p>
+  <p><b>W</b> Walk &nbsp; <b>1</b> Booth &nbsp; <b>7</b> Decks<br><b>[ &nbsp; 0 &nbsp; ]</b> Player A · Mixer · Player B<br><b>8</b> Speaker &nbsp; <b>9</b> Grand hall<br><b>J</b> Mixer &nbsp; <b>N</b> Next track<br><b>V</b> LED show</p>
+  <p id="capacity"></p>
+</aside>
+<footer>
+  <div class="transport">
+    <button id="play" title="Play or pause (Space)" aria-label="Start set"><i data-icon="play"></i><span>Start set</span></button>
+    <button id="cue" title="Restart from cue" aria-label="Restart from cue"><i data-icon="cue"></i></button>
+    <button id="next" title="Next track (N)" aria-label="Next track"><i data-icon="next"></i></button>
+    <button class="track" id="track" title="Open mixer"><b>Afterglow</b><small>128 BPM</small></button>
+    <div id="seek"><canvas id="wave"></canvas><input type="range" id="timeline" aria-label="Track position" min="0" max="90" value="0" step=".1"></div>
+    <time id="clock">0:00 <span>/ 1:30</span></time>
+    <button id="mute" title="Mute (M)" aria-label="Mute"><i data-icon="audio"></i></button>
+  </div>
+  <div class="pads">
+    <button id="fx" title="Low-pass filter and echo" aria-pressed="false"><i data-icon="fx"></i>Filter</button>
+    <button id="lights" aria-expanded="false" aria-controls="palettes"><i data-icon="lights"></i>Lights</button>
+    <button id="drop" title="Trigger lightning and crowd cheer (X)"><i data-icon="bolt"></i>Drop</button>
+  </div>
+</footer>
+<aside id="palettes" hidden aria-label="Light show">
+  <div class="program">
+    <label for="wall">LED show
+      <select id="wall"><option value="-1">Auto</option><option value="0">Orbit</option><option value="1">Spectrum</option><option value="2">Prism</option><option value="3">Aurora</option></select>
+    </label>
+    <label for="speed">Light speed <output id="pace" for="speed">1.4×</output></label>
+    <input type="range" id="speed" min=".5" max="2.5" step=".1" value="1.4">
+  </div>
+  <div id="looks" aria-label="Colour palette"></div>
+</aside>
+<div id="message" role="status"></div>
+</div>
+<button id="restore" hidden aria-label="Show controls" title="Show controls (H)"><i data-icon="show"></i></button>
+<div id="loading" role="status"><strong>AFTERGLOW</strong><div></div><span id="progress">Opening the club</span></div>
+AUDIO_BASE64
+<script type="application/octet-stream" id="cheering">CROWD_BASE64</script>
+<script>/*APP*/</script>
+<!--CREDITS-->
+</body>
+</html>
