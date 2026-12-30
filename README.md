@@ -1,10 +1,10 @@
 # Afterglow
 
-An offline 3D club in a single HTML file. The grand hall is 40 m wide, with a six-tier lighting crown, two gallery wings and 3,120 animated guests. Start behind the decks, walk into the crowd or play a live two-deck set. A GPU with WebGL 2 support and a recent Chrome browser are recommended.
+A 3D club you can play in your browser or run offline. The grand hall is 40 m wide, with a six-tier lighting crown, two gallery wings and 3,120 animated guests. Start behind the decks, walk into the crowd or play a live two-deck set. A GPU with WebGL 2 support and a recent Chrome browser are recommended.
 
-**[Download Afterglow.html](https://github.com/swc927/afterglow-club-public/releases/download/v4.0.0/Afterglow.html)** · [Release details](https://github.com/swc927/afterglow-club-public/releases/tag/v4.0.0)
+**[Play Afterglow online](https://swc927.github.io/afterglow-club-public/)** · [Download the offline player](https://github.com/swc927/afterglow-club-public/releases/download/v4.0.0/Afterglow.html) · [Release details](https://github.com/swc927/afterglow-club-public/releases/tag/v4.0.0)
 
-Open the downloaded file in Chrome and click **Start set**. The music, models and textures are bundled in the file. Use **Sound & display → Soften lights** to reduce flashing and movement before playback.
+Open the play link in Chrome and click **Start set**. No sign-in or installation is required. The first load includes the music, models and textures, about 36 MB before compression. Use **Sound & display → Soften lights** to reduce flashing and movement before playback.
 
 ![View from the DJ booth overlooking the crowd and lighting rig](docs/booth.jpg)
 
@@ -14,7 +14,7 @@ Open the downloaded file in Chrome and click **Start set**. The music, models an
 2. Select **Walk** or press **W**. The stairs straight ahead lead down to the floor. The flight on the right leads up to the gallery. Move with **W A S D**, hold **Shift** to run and drag to look. Arrow keys move or turn, **Q / E** look down or up. The touch stick moves independently of a second finger. Use **Crowd** to start at eye level facing the dancers. Select **Bar** to visit the illuminated back bar or **Lounge** for a banquette and table. Press **1** to return to the booth.
 3. Press **7** for the physical controller or **Mixer** for a larger panel. Choose a record on B, press **Play** on that deck, tap **Sync** and move the crossfader toward B. The music continues while walking. Manual transport or crossfader changes give you control. Select **Auto DJ** again to continue from the dominant record.
 4. Drag knobs vertically, faders along their tracks, and jog wheels horizontally. Double-click a knob or fader to reset. Use the displays for seeking. Choose a 4- or 8-beat loop, then hit it again to release. Press a numbered pad to jump, or **Set cue** followed by the pad to store the current position. Shift-clicking a pad also stores it. The crossfader starts at A, so bring it towards the centre to hear both decks.
-5. The folder button on either deck loads a local audio file. The mixer estimates tempo and lets you correct the BPM. Audio and cues stay in memory until you close the page. The standalone player makes no network requests.
+5. The folder button on either deck loads a local audio file. The mixer estimates tempo and lets you correct the BPM. Local audio and cues stay in browser memory until you close the page.
 
 ## Run the show
 

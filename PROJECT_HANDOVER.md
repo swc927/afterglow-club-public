@@ -2,7 +2,13 @@
 
 ## Version 4.0 · close-up views
 
-[Afterglow](https://github.com/swc927/afterglow-club-public) is a standalone 3D nightclub with an interactive DJ booth, a walkable floor and a gallery. The public source is on `main`. Tag `v4.0.0` identifies the source for the [offline player](https://github.com/swc927/afterglow-club-public/releases/download/v4.0.0/Afterglow.html). This release runs locally in a browser. Keep personal stage names, local audio imports and generated exports outside Git.
+[Afterglow](https://github.com/swc927/afterglow-club-public) is a standalone 3D nightclub with an interactive DJ booth, a walkable floor and a gallery. The public source is on `main`. Tag `v4.0.0` identifies the source for the [offline player](https://github.com/swc927/afterglow-club-public/releases/download/v4.0.0/Afterglow.html). The [live player](https://swc927.github.io/afterglow-club-public/) runs directly in a browser. Keep personalised exports, imported audio and build caches out of both branches.
+
+## GitHub Pages
+
+GitHub Pages serves the root of the separate `gh-pages` branch over HTTPS. Deployment `233303e` adds the club logo as an inline browser icon to the standalone v4.0.0 player. The deployed `index.html` has SHA-256 `3b39b879d208ceccb9e3d1b62a41055d8faea902efd1cc49f991918094c6ac96`. The empty `.nojekyll` file enables direct static serving. Changes to `main` leave the published version in place.
+
+To update the site, build and test a public player with the default sign. Use a separate checkout of `gh-pages`, replace only `index.html` with the verified HTML file, and keep `.nojekyll`. Review the staged files for sensitive data and compare the staged HTML checksum with the approved build before pushing. In GitHub, check **Actions → pages build and deployment**. After deployment, fetch the live URL without credentials, compare its checksum with the approved site build and try playback, walking and the mixer. To restore a prior version, revert the relevant deployment commit and repeat these checks.
 
 ## Recovery
 
