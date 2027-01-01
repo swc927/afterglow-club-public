@@ -2,9 +2,9 @@
 
 A 3D club you can play in your browser or run offline. The grand hall is 40 m wide, with a six-tier lighting crown, two gallery wings and 3,120 animated guests. Start behind the decks, walk into the crowd or play a live two-deck set. A GPU with WebGL 2 support and a recent Chrome browser are recommended.
 
-**[Play Afterglow online](https://swc927.github.io/afterglow-club-public/)** · [Download the offline player](https://github.com/swc927/afterglow-club-public/releases/download/v4.0.0/Afterglow.html) · [Release details](https://github.com/swc927/afterglow-club-public/releases/tag/v4.0.0)
+**[Play Afterglow on siuwengchun.com](https://siuwengchun.com/#play/afterglow)** · [Open the standalone game](https://swc927.github.io/afterglow-club-public/) · [Download the offline player](https://github.com/swc927/afterglow-club-public/releases/download/v4.0.0/Afterglow.html) · [Release details](https://github.com/swc927/afterglow-club-public/releases/tag/v4.0.0)
 
-Open the play link in Chrome and click **Start set**. No sign-in or installation is required. The first load includes the music, models and textures, about 36 MB before compression. Use **Sound & display → Soften lights** to reduce flashing and movement before playback.
+Open the play link in Chrome and click **Start set**. Choose **Full screen** for more space at the decks. On the website, **Close** returns to the project list and ends the set. No sign-in or installation is required. The first load includes the music, models and textures, about 36 MB before compression. Use **Sound & display → Soften lights** to reduce flashing and movement before playback.
 
 ![View from the DJ booth overlooking the crowd and lighting rig](docs/booth.jpg)
 

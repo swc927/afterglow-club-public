@@ -10,6 +10,10 @@ GitHub Pages serves the root of the separate `gh-pages` branch over HTTPS. Deplo
 
 To update the site, build and test a public player with the default sign. Use a separate checkout of `gh-pages`, replace only `index.html` with the verified HTML file, and keep `.nojekyll`. Review the staged files for sensitive data and compare the staged HTML checksum with the approved build before pushing. In GitHub, check **Actions → pages build and deployment**. After deployment, fetch the live URL without credentials, compare its checksum with the approved site build and try playback, walking and the mixer. To restore a prior version, revert the relevant deployment commit and repeat these checks.
 
+## Website player
+
+[Play & explore](https://siuwengchun.com/#play/afterglow) embeds the same Pages build under a permanent link. Keep the Pages address stable so both the embedded game and **Open separately** load the public version. After publishing, try the direct link and the Afterglow search result in a fresh browser. Compare the iframe response with the approved Pages HTML. Check Walk, return to the DJ booth, close and reopen. The site removes the frame on close, which ends the session.
+
 ## Recovery
 
 Follow [README](README.md) to install, build and verify. Chrome needs WebGL 2, Web Audio, createImageBitmap and DecompressionStream. The optional film renderer also uses Uint8Array.fromBase64. The HTML includes the bundled runtime, procedural venue, performer, portable actor data, eight surface maps, six audio assets and licences. Leave DJ_NAME unset for the public build. Set it locally for a customised player or preview. The optional export commands write to dist. The preview needs about 2 GB for 2,160 intermediate frames. Set PREVIEW_CACHE for an alternate scratch directory. Passing frame numbers to preview.mjs captures just those frames without encoding.
